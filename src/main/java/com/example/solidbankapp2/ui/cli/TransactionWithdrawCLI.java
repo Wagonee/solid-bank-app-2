@@ -1,7 +1,6 @@
 package com.example.solidbankapp2.ui.cli;
 
 import com.example.solidbankapp2.domain.Account;
-import com.example.solidbankapp2.domain.AccountWithdraw;
 import com.example.solidbankapp2.exception.AccountNotFoundException;
 import com.example.solidbankapp2.service.AccountListingService;
 import com.example.solidbankapp2.service.decorator.TransactionWithdraw;
@@ -17,7 +16,7 @@ public class TransactionWithdrawCLI {
         try {
             double amount = withdrawDepositOperationCLUI.requestClientAmount();
             String accountId = withdrawDepositOperationCLUI.requestClientAccountNumber();
-            AccountWithdraw account = accountListingService.getClientWithdrawAccount(clientId, accountId);
+            Account account = accountListingService.getClientAccount(clientId, accountId);
             if (account == null) {
                 System.out.println("Account not found.");
                 return;

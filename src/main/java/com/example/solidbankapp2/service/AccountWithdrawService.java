@@ -1,7 +1,7 @@
 package com.example.solidbankapp2.service;
 
-import com.example.solidbankapp2.domain.AccountWithdraw;
+import com.example.solidbankapp2.domain.Account;
 
 public interface AccountWithdrawService {
-    void withdraw(double amount, AccountWithdraw accountWithdraw);
+    void withdraw(double amount, Account accountWithdraw);
 }

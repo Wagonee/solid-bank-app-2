@@ -1,17 +1,17 @@
 package com.example.solidbankapp2.service;
 
-import com.example.solidbankapp2.data.AccountDAO;
-import com.example.solidbankapp2.domain.FixedAccount;
+import com.example.solidbankapp2.data.AccountRepository;
+import com.example.solidbankapp2.domain.AccountType;
 import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
 public class FixedAccountCreationServiceImpl implements FixedAccountCreationService {
 
-    private final AccountDAO accountDAO;
+    private final AccountRepository accountRepository;
 
     @Override
     public void createFixedAccount(String clientId, long accountId, double initialBalance) {
         String accountNumber = String.format("%03d%06d", 1, accountId);
-        accountDAO.createNewAccount(new FixedAccount(accountNumber, clientId, initialBalance));
+        accountRepository.createAccount(accountNumber, clientId, AccountType.FIXED.name(), initialBalance, false);
     }
 }

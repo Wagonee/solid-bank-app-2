@@ -1,20 +1,22 @@
 package com.example.solidbankapp2.domain;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.relational.core.mapping.Table;
 
 import java.util.Objects;
 
-@AllArgsConstructor
 @Getter
 @Setter
 @ToString
+@NoArgsConstructor
+@AllArgsConstructor
+@Table(name = "ACCOUNT")
 public class Account {
-    private AccountType accountType;
+    @Id
     private String id;
     private String clientId;
+    private AccountType accountType;
     private double balance;
     private boolean withdrawAllowed;
 

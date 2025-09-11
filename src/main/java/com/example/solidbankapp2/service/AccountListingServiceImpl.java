@@ -1,34 +1,30 @@
 package com.example.solidbankapp2.service;
 
-import com.example.solidbankapp2.data.AccountDAO;
+import com.example.solidbankapp2.data.AccountRepository;
 import com.example.solidbankapp2.domain.Account;
 import com.example.solidbankapp2.domain.AccountType;
-import com.example.solidbankapp2.domain.AccountWithdraw;
+import com.example.solidbankapp2.exception.AccountNotFoundException;
 import lombok.AllArgsConstructor;
 
 import java.util.List;
 
 @AllArgsConstructor
 public class AccountListingServiceImpl implements AccountListingService {
-    private final AccountDAO accountDAO;
+    private final AccountRepository accountRepository;
 
     @Override
     public Account getClientAccount(String clientId, String accountId) {
-        return accountDAO.getClientAccount(clientId, accountId);
-    }
 
-    @Override
-    public AccountWithdraw getClientWithdrawAccount(String clientId, String accountId) {
-        return accountDAO.getClientWithdrawAccount(clientId, accountId);
+        return accountRepository.findByClientIdAndId(clientId, accountId).orElseThrow(() -> new AccountNotFoundException("No account was found!"));
     }
 
     @Override
     public List<Account> getClientAccounts(String clientId) {
-        return accountDAO.getClientAccounts(clientId);
+        return accountRepository.findAccountByClientId(clientId);
     }
 
     @Override
     public List<Account> getClientAccountsByType(String clientId, AccountType accountType) {
-        return accountDAO.getClientAccountsByType(clientId, accountType);
+        return accountRepository.findByAccountTypeAndClientId(accountType, clientId);
     }
 }

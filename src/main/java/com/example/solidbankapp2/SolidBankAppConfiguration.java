@@ -1,40 +1,34 @@
 package com.example.solidbankapp2;
 
 import com.example.solidbankapp2.core.BankCore;
-import com.example.solidbankapp2.data.AccountDAO;
-import com.example.solidbankapp2.data.MemoryAccountDAO;
-import com.example.solidbankapp2.data.MemoryTransactionDAO;
-import com.example.solidbankapp2.data.TransactionDAO;
+import com.example.solidbankapp2.data.*;
 import com.example.solidbankapp2.service.*;
 import com.example.solidbankapp2.service.decorator.TransactionDeposit;
 import com.example.solidbankapp2.service.decorator.TransactionWithdraw;
 import com.example.solidbankapp2.ui.cli.*;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.data.jdbc.repository.config.EnableJdbcRepositories;
 
 import java.util.Scanner;
 
+@EnableJdbcRepositories
 @Configuration
 public class SolidBankAppConfiguration {
 
     @Bean
-    public AccountDAO accountDAO() {
-        return new MemoryAccountDAO();
+    public AccountListingService accountListingService(AccountRepository accountRepository) {
+        return new AccountListingServiceImpl(accountRepository);
     }
 
     @Bean
-    public AccountListingService accountListingService(AccountDAO accountDAO) {
-        return new AccountListingServiceImpl(accountDAO);
+    AccountCreationService accountCreationService(AccountRepository accountRepository) {
+        return new AccountCreationServiceImpl(accountRepository);
     }
 
     @Bean
-    AccountCreationService accountCreationService(AccountDAO accountDAO) {
-        return new AccountCreationServiceImpl(accountDAO);
-    }
-
-    @Bean
-    FixedAccountCreationService fixedAccountCreationService(AccountDAO accountDAO) {
-        return new FixedAccountCreationServiceImpl(accountDAO);
+    FixedAccountCreationService fixedAccountCreationService(AccountRepository accountRepository) {
+        return new FixedAccountCreationServiceImpl(accountRepository);
     }
 
     @Bean
@@ -44,28 +38,28 @@ public class SolidBankAppConfiguration {
     }
 
     @Bean
-    AccountDepositService accountDepositService(AccountDAO accountDAO) {
-        return new AccountDepositServiceImpl(accountDAO);
+    AccountDepositService accountDepositService(AccountRepository accountRepository) {
+        return new AccountDepositServiceImpl(accountRepository);
     }
 
     @Bean
-    AccountWithdrawService accountWithdrawService(AccountDAO accountDAO) {
-        return new AccountWithdrawServiceImpl(accountDAO);
+    AccountWithdrawService accountWithdrawService(AccountRepository accountRepository) {
+        return new AccountWithdrawServiceImpl(accountRepository);
     }
 
-    @Bean
-    TransactionDAO transactionDAO() {
-        return new MemoryTransactionDAO();
-    }
+//    @Bean
+//    TransactionDAO transactionDAO() {
+//        return new MemoryTransactionDAO();
+//    }
 
     @Bean
-    TransactionDeposit transactionDeposit(AccountDepositService accountDepositService, TransactionDAO transactionDAO) {
+    TransactionDeposit transactionDeposit(AccountDepositService accountDepositService, TransactionRepository transactionDAO) {
         return new TransactionDeposit(accountDepositService, transactionDAO);
     }
 
 
     @Bean
-    TransactionWithdraw transactionWithdraw(AccountWithdrawService accountWithdrawService, TransactionDAO transactionDAO) {
+    TransactionWithdraw transactionWithdraw(AccountWithdrawService accountWithdrawService, TransactionRepository transactionDAO) {
         return new TransactionWithdraw(accountWithdrawService, transactionDAO);
     }
 

@@ -1,5 +1,6 @@
 package com.example.solidbankapp2.core;
 
+import com.example.solidbankapp2.domain.Account;
 import com.example.solidbankapp2.domain.AccountType;
 import com.example.solidbankapp2.service.AccountCreationService;
 import com.example.solidbankapp2.service.FixedAccountCreationService;
@@ -16,11 +17,11 @@ public class BankCore {
         this.fixedAccountCreationService = fixedAccountCreationService;
     }
 
-    public void createNewAccount(AccountType accountType, String clientId) {
-        accountCreationService.create(accountType, clientId, lastAccountNumber.getAndIncrement());
+    public Account createNewAccount(AccountType accountType, String clientId) {
+        return accountCreationService.create(accountType, clientId, lastAccountNumber.getAndIncrement());
     }
 
-    public void createFixedAccount(String clientId, double initialBalance) {
-        fixedAccountCreationService.createFixedAccount(clientId, lastAccountNumber.getAndIncrement(), initialBalance);
+    public Account createFixedAccount(String clientId, double initialBalance) {
+       return fixedAccountCreationService.createFixedAccount(clientId, lastAccountNumber.getAndIncrement(), initialBalance);
     }
 }

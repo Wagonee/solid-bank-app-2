@@ -27,4 +27,10 @@ public class AccountListingServiceImpl implements AccountListingService {
     public List<Account> getClientAccountsByType(String clientId, AccountType accountType) {
         return accountRepository.findByAccountTypeAndClientId(accountType, clientId);
     }
+
+    @Override
+    public void deleteAccount(String clientId, String accountId) {
+        var accountToDelete = getClientAccount(clientId, accountId);
+        accountRepository.delete(accountToDelete);
+    }
 }

@@ -21,7 +21,7 @@ public class TransactionDepositCLI {
                 System.out.println("Account not found.");
                 return;
             }
-            transactionDeposit.execute(account, amount);
+            transactionDeposit.execute(clientId, accountId, amount);
             System.out.println("Operation successfully done!");
         } catch (AccountNotFoundException | IllegalArgumentException e) {
             System.out.println(e.getMessage());

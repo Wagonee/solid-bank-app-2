@@ -1,7 +1,6 @@
 package com.example.solidbankapp2.service;
 
 import com.example.solidbankapp2.data.AccountRepository;
-import com.example.solidbankapp2.domain.Account;
 import com.example.solidbankapp2.domain.AccountType;
 import com.example.solidbankapp2.exception.AccountNotFoundException;
 import lombok.AllArgsConstructor;
@@ -11,11 +10,11 @@ public class AccountDepositServiceImpl implements AccountDepositService {
     private final AccountRepository accountRepository;
 
     @Override
-    public void deposit(double amount, Account account) {
+    public void deposit(String clientId, String accountId, double amount) {
         if (amount <= 0) {
             throw new IllegalArgumentException("Amount for deposit must be greater than zero!");
         }
-        var fromRepositoryAccount = accountRepository.findByClientIdAndId(account.getClientId(), account.getId());
+        var fromRepositoryAccount = accountRepository.findByClientIdAndId(clientId, accountId);
 
         if (fromRepositoryAccount.isEmpty()) {
             throw new AccountNotFoundException("Account don`t exist!");

@@ -21,7 +21,7 @@ public class TransactionWithdrawCLI {
                 System.out.println("Account not found.");
                 return;
             }
-            transactionWithdraw.execute(account, amount);
+            transactionWithdraw.execute(clientId, accountId, amount);
             System.out.println("Operation successfully done!");
         } catch (AccountNotFoundException | IllegalArgumentException e) {
             System.out.println(e.getMessage());

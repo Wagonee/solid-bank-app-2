@@ -17,8 +17,8 @@ import java.util.Scanner;
 public class SolidBankAppConfiguration {
 
     @Bean
-    public AccountListingService accountListingService(AccountRepository accountRepository) {
-        return new AccountListingServiceImpl(accountRepository);
+    public AccountListingService accountListingService(AccountRepository accountRepository, TransactionRepository transactionRepository) {
+        return new AccountListingServiceImpl(accountRepository, transactionRepository);
     }
 
     @Bean
